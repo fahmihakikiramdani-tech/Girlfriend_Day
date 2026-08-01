@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu · Girlfriend Day</title>
+
+<!--
+  ====================== CARA MENYESUAIKAN ======================
+  1. Nama & judul   : cari "Untuk Kamu" di bagian .hero-title, ganti dengan namanya.
+  2. Kalimat script : cari .hero-script, ganti kalimatnya sesuka hati.
+  3. Foto (PNG)     : tiap kartu punya <img class="photo-img" src="foto1.png" ...>.
+                       Ganti nama file src="foto1.png" s/d "foto6.png" dengan file
+                       PNG kamu sendiri. Taruh file PNG di folder yang sama dengan
+                       file HTML ini (atau ganti src dengan link Google Drive/Imgur
+                       yang mengarah ke gambar .png). Kalau foto belum diisi, akan
+                       otomatis muncul gradasi warna + ikon hati sebagai placeholder.
+  4. Cerita         : ganti isi .story-eyebrow, .story-title, .story-date, dan
+                       .story-caption di tiap kartu dengan cerita kalian sendiri.
+  5. Catatan akhir  : ganti isi .closing-note dan .closing-signature dengan nama kamu.
+  =================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Alex+Brush&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ivory: #fbf3ef;
+    --ivory-deep: #f6e9e3;
+    --rose-deep: #b14a62;
+    --rose-dusty: #d98a97;
+    --gold: #c7a368;
+    --gold-soft: #e4cfa2;
+    --plum: #4a2a33;
+    --blush: #f3d7dc;
+    --blush-soft: #fbeaec;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Cormorant Garamond', serif;
+    --font-script: 'Alex Brush', cursive;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{
+    scroll-behavior:smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(177,74,98,0.05) 1px, transparent 0) 0 0/22px 22px,
+      var(--ivory);
+    color:var(--plum);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; }
+
+  ::selection{ background:var(--blush); color:var(--plum); }
+
+  :focus-visible{
+    outline: 2px solid var(--rose-deep);
+    outline-offset: 3px;
+  }
+
+  /* ---------- ambient petals ---------- */
+  .petals{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .petal{
+    position:absolute;
+    top:110%;
+    width:14px;
+    height:18px;
+    background:linear-gradient(135deg, var(--rose-dusty), var(--blush));
+    border-radius:0 60% 0 60%;
+    opacity:0;
+    filter:blur(0.2px);
+    animation:drift linear infinite;
+  }
+  @keyframes drift{
+    0%{ transform:translate(0,0) rotate(0deg); opacity:0; }
+    8%{ opacity:.35; }
+    92%{ opacity:.25; }
+    100%{ transform:translate(40px,-115vh) rotate(300deg); opacity:0; }
+  }
+  .petal:nth-child(1){ left:6%;  animation-duration:22s; animation-delay:0s; }
+  .petal:nth-child(2){ left:18%; animation-duration:26s; animation-delay:3s; width:10px; height:13px;}
+  .petal:nth-child(3){ left:32%; animation-duration:19s; animation-delay:7s; }
+  .petal:nth-child(4){ left:58%; animation-duration:24s; animation-delay:1s; width:11px; height:14px;}
+  .petal:nth-child(5){ left:74%; animation-duration:21s; animation-delay:5s; }
+  .petal:nth-child(6){ left:87%; animation-duration:27s; animation-delay:9s; width:10px; height:13px;}
+  .petal:nth-child(7){ left:46%; animation-duration:23s; animation-delay:12s; }
+  .petal:nth-child(8){ left:95%; animation-duration:20s; animation-delay:4s; width:9px; height:12px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    z-index:1;
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 3rem 1.5rem;
+  }
+  .hero-eyebrow{
+    font-family:var(--font-body);
+    font-size:0.8rem;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin:0 0 1.6rem;
+    opacity:0;
+    animation:rise .9s ease forwards .1s;
+  }
+  .hero-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.6rem, 8vw, 5rem);
+    margin:0;
+    color:var(--rose-deep);
+    line-height:1.05;
+    opacity:0;
+    animation:rise 1s ease forwards .3s;
+  }
+  .hero-title em{
+    font-style:italic;
+    font-weight:600;
+    color:var(--plum);
+  }
+  .hero-script{
+    font-family:var(--font-script);
+    font-size:clamp(1.5rem, 4vw, 2.1rem);
+    color:var(--rose-dusty);
+    margin:1.3rem 0 0;
+    max-width:30ch;
+    opacity:0;
+    animation:rise 1s ease forwards .6s;
+  }
+  .hero-rule{
+    width:46px;
+    height:1px;
+    background:var(--gold);
+    margin:2.2rem auto 0;
+    opacity:0;
+    animation:widen 1s ease forwards .9s;
+  }
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes widen{
+    from{ opacity:0; width:0; }
+    to{ opacity:1; width:46px; }
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:2.4rem;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.5rem;
+    text-decoration:none;
+    color:var(--rose-deep);
+    font-size:0.72rem;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    opacity:0;
+    animation:rise 1s ease forwards 1.2s;
+  }
+  .scroll-cue svg{
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(6px); }
+  }
+
+  /* ---------- story / timeline ---------- */
+  .story{
+    position:relative;
+    z-index:1;
+    max-width:1000px;
+    margin:0 auto;
+    padding: 2rem 1.25rem 2rem 2.9rem;
+  }
+  .story-heading{
+    text-align:center;
+    margin: 0 0 4.5rem;
+    padding-left: 0;
+  }
+  .story-heading .story-eyebrow{ justify-content:center; }
+  .story-heading h2{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(1.7rem, 4vw, 2.4rem);
+    color:var(--rose-deep);
+    margin:0.6rem 0 0;
+  }
+
+  .thread{
+    position:absolute;
+    left:0.9rem;
+    top:9rem;
+    bottom:5rem;
+    width:2px;
+    background:linear-gradient(to bottom, transparent, var(--gold-soft) 6%, var(--gold-soft) 94%, transparent);
+  }
+
+  .story-card{
+    position:relative;
+    margin-bottom:4.5rem;
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .story-card.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .story-node{
+    position:absolute;
+    left:-2.05rem;
+    top:0.35rem;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 4px var(--ivory), 0 0 0 5px var(--gold-soft);
+  }
+
+  .story-inner{ width:100%; }
+
+  .photo-slot{
+    position:relative;
+    width:100%;
+    max-width:340px;
+    aspect-ratio:4/5;
+    background:#fff;
+    padding:0.6rem 0.6rem 1.6rem;
+    box-shadow:0 14px 30px -14px rgba(74,42,51,0.35);
+    transform:rotate(var(--tilt, -2deg));
+    transition:transform .4s ease;
+  }
+  .story-card:hover .photo-slot{ transform:rotate(0deg) scale(1.015); }
+
+  .photo-slot .fill{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:rgba(74,42,51,0.35);
+    position:relative;
+    overflow:hidden;
+  }
+  .photo-slot img.photo-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    position:absolute;
+    inset:0;
+  }
+  /* kalau file PNG belum ada / gagal dimuat, ikon hati placeholder tetap kelihatan */
+  .photo-slot img.photo-img:not([src]),
+  .photo-slot img.photo-img[src=""]{
+    display:none;
+  }
+  .placeholder-icon{
+    position:relative;
+    z-index:0;
+  }
+  .photo-hint{
+    position:absolute;
+    left:0.6rem;
+    right:0.6rem;
+    bottom:0.45rem;
+    text-align:center;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    color:rgba(74,42,51,0.4);
+    z-index:2;
+  }
+
+  .g1 .fill{ background:linear-gradient(150deg, var(--blush-soft), var(--rose-dusty)); }
+  .g2 .fill{ background:linear-gradient(150deg, var(--gold-soft), var(--blush)); }
+  .g3 .fill{ background:linear-gradient(150deg, var(--blush), var(--ivory-deep)); }
+  .g4 .fill{ background:linear-gradient(150deg, var(--rose-dusty), var(--gold-soft)); }
+  .g5 .fill{ background:linear-gradient(150deg, var(--ivory-deep), var(--rose-dusty)); }
+  .g6 .fill{ background:linear-gradient(150deg, var(--gold-soft), var(--rose-deep)); }
+
+  .story-text{
+    max-width:340px;
+    margin-top:1.4rem;
+  }
+  .story-eyebrow{
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+    font-size:0.72rem;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin:0 0 0.5rem;
+  }
+  .story-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.5rem;
+    color:var(--rose-deep);
+    margin:0 0 0.3rem;
+  }
+  .story-date{
+    font-size:0.85rem;
+    color:var(--rose-dusty);
+    font-style:italic;
+    margin:0 0 0.7rem;
+  }
+  .story-caption{
+    font-size:1.15rem;
+    line-height:1.55;
+    margin:0;
+    color:var(--plum);
+  }
+
+  /* desktop: alternate sides of a centered thread */
+  @media (min-width:900px){
+    .story{ padding-left:0; }
+    .story-heading{ margin-bottom:6rem; }
+    .thread{ left:50%; transform:translateX(-1px); }
+    .story-card{ margin-bottom:6.5rem; }
+    .story-node{ left:calc(50% - 6px); }
+    .story-inner{ width:44%; }
+    .story-card:nth-child(odd) .story-inner{ margin-right:56%; }
+    .story-card:nth-child(even) .story-inner{ margin-left:56%; }
+    .story-card:nth-child(even) .photo-slot{ margin-left:auto; }
+    .story-card:nth-child(even) .story-text{ margin-left:auto; text-align:right; }
+    .story-card:nth-child(even) .story-eyebrow{ justify-content:flex-end; }
+  }
+
+  /* ---------- closing ---------- */
+  .closing{
+    position:relative;
+    z-index:1;
+    max-width:560px;
+    margin:2rem auto 0;
+    padding:5rem 1.5rem 6rem;
+    text-align:center;
+  }
+  .closing-seal{
+    width:56px;
+    height:56px;
+    margin:0 auto 2rem;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--rose-deep);
+    opacity:0;
+    transform:scale(.7);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .closing-seal.is-visible{ opacity:1; transform:scale(1); }
+
+  .closing-label{
+    font-size:0.75rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin:0 0 1.4rem;
+  }
+  .closing-note{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.3rem, 3.4vw, 1.7rem);
+    line-height:1.6;
+    color:var(--plum);
+    margin:0 0 1.8rem;
+  }
+  .closing-signature{
+    font-family:var(--font-script);
+    font-size:2.4rem;
+    color:var(--rose-deep);
+    margin:0;
+  }
+
+  footer{
+    text-align:center;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    color:var(--rose-dusty);
+    padding:0 0 2.5rem;
+    position:relative;
+    z-index:1;
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" aria-hidden="true">
+  <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+</div>
+
+<section class="hero">
+  <p class="hero-eyebrow">Girlfriend Day · 1 Agustus</p>
+  <h1 class="hero-title">Untuk <em>Kamu</em></h1>
+  <p class="hero-script">sebuah kumpulan kecil dari alasan aku terus jatuh cinta, hari demi hari.</p>
+  <div class="hero-rule"></div>
+  <a class="scroll-cue" href="#story">
+    Gulir ke bawah
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<section class="story" id="story">
+  <div class="story-heading">
+    <p class="hero-eyebrow">Cerita Kita</p>
+    <h2>Setiap Bab, Aku Ingat Betul</h2>
+  </div>
+
+  <div class="thread" aria-hidden="true"></div>
+
+  <article class="story-card">
+    <div class="story-node"></div>
+    <div class="story-inner">
+      <div class="photo-slot g1" style="--tilt:-3deg">
+        <div class="fill">
+          <img class="photo-img" src="foto1.png" alt="Foto momen pertama kenal" onerror="this.style.display='none'">
+          <svg class="placeholder-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-6.7-4.35-9.3-8.1C.6 9.9 1.4 6.3 4.2 5 6.4 4 9 4.9 10.5 7 11 6 13.6 4 15.8 5c2.8 1.3 3.6 4.9 1.5 7.9C18.7 16.65 12 21 12 21z"/></svg>
+        </div>
+      </div>
+      <div class="story-text">
+        <p class="story-eyebrow">Look at my cute girl</p>
+        <h3 class="story-title">CANTIK SEKALI BUKAN?</h3>
+        <p class="story-caption">I love you, my love, my cute, my girl, my honeh, my bebei, my bubby, my bubu, my ded3, ADIK KECIL IMUT KU!! Kamu sangat menggemaskan sayang, kamu cantik, kamu imut, kamu seperti bidadari sayang</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card">
+    <div class="story-node"></div>
+    <div class="story-inner">
+      <div class="photo-slot g2" style="--tilt:2deg">
+        <div class="fill">
+          <img class="photo-img" src="foto2.png" alt="Foto kencan pertama" onerror="this.style.display='none'">
+          <svg class="placeholder-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-6.7-4.35-9.3-8.1C.6 9.9 1.4 6.3 4.2 5 6.4 4 9 4.9 10.5 7 11 6 13.6 4 15.8 5c2.8 1.3 3.6 4.9 1.5 7.9C18.7 16.65 12 21 12 21z"/></svg>
+        </div>
+        <span class="photo-hint">taruh foto2.png di sini</span>
+      </div>
+      <div class="story-text">
+        <p class="story-eyebrow">Foto ini.... foto bidadari imut, yang sangat lucu</p>
+        <h3 class="story-title">Gemas, lembut, wangi, cantik</h3>
+        <p class="story-caption"> Jujur, saat kamu datang pas kita ketemuan. AKU NGERASA DEG DEG AN BANGET, karena apa? KARENA KAMU CANTIK BANGET!! but, aku enjoy karena kamu baik, cantik, ramah, lucu, asik banget. i love you</p></p></p></p></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card">
+    <div class="story-node"></div>
+    <div class="story-inner">
+      <div class="photo-slot g3" style="--tilt:-2deg">
+        <div class="fill">
+          <img class="photo-img" src="foto3.png" alt="Foto momen random" onerror="this.style.display='none'">
+          <svg class="placeholder-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-6.7-4.35-9.3-8.1C.6 9.9 1.4 6.3 4.2 5 6.4 4 9 4.9 10.5 7 11 6 13.6 4 15.8 5c2.8 1.3 3.6 4.9 1.5 7.9C18.7 16.65 12 21 12 21z"/></svg>
+        </div>
+        <span class="photo-hint">taruh foto3.png di sini</span>
+      </div>
+      <div class="story-text">
+        <p class="story-eyebrow">Kebaikan sayangmu</p>
+        <h3 class="story-title">UDAH CANTIK, BAIK LAGI</h3>
+        <p class="story-caption">Kamu tau gaa? kamu itu baik banget, dibalik wajah cantik kamu ternyata memang hatinya cantik juga YEAH!! kamu selalu nenangin aku, nemenin aku, bantu aku, bikin aku semangat. itu kebaikan yang sangat cowok inginkan, tapi banyak cewek yany belum bisa beri. i love you</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card">
+    <div class="story-node"></div>
+    <div class="story-inner">
+      <div class="photo-slot g4" style="--tilt:3deg">
+        <div class="fill">
+          <img class="photo-img" src="foto4.png" alt="Foto liburan bersama" onerror="this.style.display='none'">
+          <svg class="placeholder-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-6.7-4.35-9.3-8.1C.6 9.9 1.4 6.3 4.2 5 6.4 4 9 4.9 10.5 7 11 6 13.6 4 15.8 5c2.8 1.3 3.6 4.9 1.5 7.9C18.7 16.65 12 21 12 21z"/></svg>
+        </div>
+        <span class="photo-hint">taruh foto4.png di sini</span>
+      </div>
+      <div class="story-text">
+        <p class="story-eyebrow">Makhluk kecil pemarah</p>
+        <h3 class="story-title">AKU DIBUAT DEG DEG AN</h3>
+        <p class="story-caption">Yang bikin kaka deg deg an bukan cuma pas ketemuan, tapi pas dede marah, ngambek AHHH rasanya panik banget. anak kecil ku ini emocian uuuu tapiii gapapapapa. aku berpesan, sedikit kurangi okay? kamuuu gemas meski marah atau ngambek. i loveeee you</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card">
+    <div class="story-node"></div>
+    <div class="story-inner">
+      <div class="photo-slot g5" style="--tilt:-3deg">
+        <div class="fill">
+          <img class="photo-img" src="foto5.png" alt="Foto hal kecil yang disukai" onerror="this.style.display='none'">
+          <svg class="placeholder-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-6.7-4.35-9.3-8.1C.6 9.9 1.4 6.3 4.2 5 6.4 4 9 4.9 10.5 7 11 6 13.6 4 15.8 5c2.8 1.3 3.6 4.9 1.5 7.9C18.7 16.65 12 21 12 21z"/></svg>
+        </div>
+        <span class="photo-hint">taruh foto5.png di sini</span>
+      </div>
+      <div class="story-text">
+        <p class="story-eyebrow">Sederhana tapi berarti</p>
+        <h3 class="story-title">Banyak hal simpel dari kamu yang berharga buat aku</h3>
+        <p class="story-caption">Kamu selalu nenangin aku, kamu peduli ke aku, kamu ngertiin aku, kamu paham aku, kamu tau aku orangnya gimana, kamu tau cara perlakuin aku. dan, aku sangat suka pulang cape dan langsung disambut kamu, rasanya tenang banget dan kamh lucuuuu juga terkadang pulang cape absen ku dikerjain. BUKAN HARUS, cuma sesederhana itu buat aku suka banget, i love you</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card">
+    <div class="story-node"></div>
+    <div class="story-inner">
+      <div class="photo-slot g6" style="--tilt:2deg">
+        <div class="fill">
+          <img class="photo-img" src="foto6.png" alt="Foto masa kini" onerror="this.style.display='none'">
+          <svg class="placeholder-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-6.7-4.35-9.3-8.1C.6 9.9 1.4 6.3 4.2 5 6.4 4 9 4.9 10.5 7 11 6 13.6 4 15.8 5c2.8 1.3 3.6 4.9 1.5 7.9C18.7 16.65 12 21 12 21z"/></svg>
+        </div>
+        <span class="photo-hint">taruh foto6.png di sini</span>
+      </div>
+      <div class="story-text">
+        <p class="story-eyebrow">Cewek dewasa</p>
+        <h3 class="story-title">Kita masih bertahan selama ini</h3>
+        <p class="story-caption">Dulu, awalnya aku ngira kamu kaya cewek pada umumnya. yamg ga serius, yang cuma main main, dan yang serius itu cuma mimpiku. ternyata BUKAN banget, kamu baikkkkkk banget, kamu lucuu banget, kanu serius, kamu dewasa banget. di semua hubungan aku, yang pernah aku temui itu semuanya gabaik jadi aku ngira gitu. MAAFYA? MAAFIN IMUTTTTT, kamu beneran baik, pertahankan itu yaa? i love you dede</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="closing">
+  <div class="closing-seal">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-6.7-4.35-9.3-8.1C.6 9.9 1.4 6.3 4.2 5 6.4 4 9 4.9 10.5 7 11 6 13.6 4 15.8 5c2.8 1.3 3.6 4.9 1.5 7.9C18.7 16.65 12 21 12 21z"/></svg>
+  </div>
+  <p class="closing-label">For my love girl</p>
+  <p class="closing-note">SELAMAT GIRLFRIEND DAY!! I wish kamu tahun ini banyakkk rezeki, jadi cewek yang lebiihh baik lagi, jadi semskin cantiikk, makin imut lucu lembut. DAN ALWAYS BE MINE!! kakaaaa always be your hubby, and you always be my wify okay? tahun ini dan kedepan nya kaka akan perbaiki kesalahan kesalahan kaka FOR YOU!</p>
+  <p class="closing-signature">Sampai kapan juga, aku tetep pilih kamu</p>
+</section>
+
+<footer>dibuat dengan sepenuh hati untuk mu dede ku</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.story-card, .closing-seal').forEach(el => io.observe(el));
+
+  // Sembunyikan ikon placeholder kalau foto PNG berhasil dimuat
+  document.querySelectorAll('.photo-img').forEach(img => {
+    img.addEventListener('load', () => {
+      if (img.naturalWidth > 0){
+        const icon = img.parentElement.querySelector('.placeholder-icon');
+        const hint = img.closest('.photo-slot').querySelector('.photo-hint');
+        if (icon) icon.style.display = 'none';
+        if (hint) hint.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
